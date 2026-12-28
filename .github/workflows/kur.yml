@@ -1,0 +1,30 @@
+name: Siteyi kur
+on: {push: {paths: [.github/workflows/kur.yml]}}
+permissions: {contents: write}
+jobs:
+  kur:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - shell: python
+        run: |
+          C='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'self\'; style-src \'self\' \'unsafe-inline\'; font-src \'self\'; img-src \'self\' data:; connect-src \'self\' https://*.supabase.co; form-action \'self\'; base-uri \'none\'"><meta name="referrer" content="strict-origin-when-cross-origin">'
+          import urllib.request as u,hashlib,os
+          S="https://akilli-tus-takip.pages.dev/"
+          F=["ayar.js", "index.html", "simge.svg", "stil.css", "supabase.js", "uygulama.js"]
+          F=sorted(F+["yazi/"+x+".woff2" for x in "barlow-extra-400-normal barlow-extra-500-normal barlow-extra-600-normal barlow-extra-700-normal barlow-latin-400-normal barlow-latin-500-normal barlow-latin-600-normal barlow-latin-700-normal barlow-latin-ext-400-normal barlow-latin-ext-500-normal barlow-latin-ext-600-normal barlow-latin-ext-700-normal barlow-semi-condensed-extra-600-normal barlow-semi-condensed-extra-700-normal barlow-semi-condensed-latin-600-normal barlow-semi-condensed-latin-700-normal barlow-semi-condensed-latin-ext-600-normal barlow-semi-condensed-latin-ext-700-normal".split()])
+          def al(f):
+            q=u.Request(S+("" if f=="index.html" else f),headers={"User-Agent":"Mozilla/5.0"})
+            return u.urlopen(q).read()
+          os.makedirs("yazi",exist_ok=True)
+          h=""
+          for f in F:
+            b=al(f)
+            if f=="index.html": b=b.replace(b'<meta charset="utf-8">',b'<meta charset="utf-8">'+C.encode(),1)
+            if f=="uygulama.js": b=b.replace(b'don=location.origin+"/"',b'don=location.origin+location.pathname.replace(/[^/]*$/,"")',1)
+            open(f,"wb").write(b); h+=hashlib.sha256(b).hexdigest()
+          assert hashlib.sha256(h.encode()).hexdigest()=="54ceddc42f3799e2c00163b15ea38e970c62891ad8ee491d772e0a15ef06bed9"
+      - run: |
+          git config user.name akillitustakip
+          git config user.email akillitustakip@users.noreply.github.com
+          git add -A && git commit -m "Site dosyalari" && git push
