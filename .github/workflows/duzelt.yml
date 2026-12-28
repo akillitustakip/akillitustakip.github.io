@@ -1,0 +1,14 @@
+name: KVKK metnini duzelt
+on: {push: {paths: [.github/workflows/duzelt.yml]}}
+permissions: {contents: write}
+jobs:
+  duzelt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sed -i "s/site Cloudflare /site GitHub Pages /" uygulama.js
+          grep -q "site GitHub Pages " uygulama.js
+          git config user.name akillitustakip
+          git config user.email akillitustakip@users.noreply.github.com
+          git commit -am "KVKK metni" && git push
