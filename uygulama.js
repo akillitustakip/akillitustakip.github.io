@@ -123,7 +123,7 @@ const kvkk=()=>`<h3>KVKK aydınlatma metni (taslak)</h3><p>Bu metin, 6698 sayıl
 <li><b>Toplanan veriler:</b> adın, e-posta adresin, sınav tarihin ve günlük hedefin, çalışma sürelerin, ders ve konu kayıtların, soru bankası adların, deneme sonuçların, yüklediğin soru fotoğrafları.</li>
 <li><b>Amaç:</b> ilerlemeni ve günlük hedefini göstermek, tekrarları hatırlatmak ve siteyi yönetmek.</li>
 <li><b>Site yöneticisi</b> ne çalıştığını, ne kadar çalıştığını ve deneme sonuçlarını görebilir. Soru fotoğrafların yönetim panelinde görünmez. Altyapıyı yöneten kişi teknik bir zorunlulukta bu dosyalara erişebilir.</li>
-<li><b>Saklama:</b> veriler Supabase altyapısında, yurt dışında (İrlanda) tutulur; site Cloudflare üzerinden yayınlanır. Hesabını silene kadar saklanır.</li>
+<li><b>Saklama:</b> veriler Supabase altyapısında, yurt dışında (İrlanda) tutulur; site GitHub Pages üzerinden yayınlanır. Hesabını silene kadar saklanır.</li>
 <li><b>Hakların:</b> Kanun’un 11. maddesine göre verilerini öğrenebilir, düzeltilmesini veya silinmesini yukarıdaki e-postadan isteyebilirsin. “Hesap” bölümünden kendin de silebilirsin.</li></ul>`;
 V.giris=()=>bant(`<h1>Çalıştığını yaz, tekrarı unutma</h1><p style="margin:12px 0 22px;max-width:60ch">Süreni tut, dersini işaretle, deneme netlerini ve yapamadığın soruları tek yerde topla.</p><div class="kv">${kvkk()}<label class="c"><input type="checkbox" id="onay"> Aydınlatma metnini okudum, site yöneticisinin çalışma verilerimi görebileceğini biliyorum.</label><div><button class="p" data-a="onayla">Başla</button></div></div>`);
 
